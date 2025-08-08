@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="module" src="/src/main.js"></script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>alpine</title>
+  </head>
+  <body
+    x-data="{
+      open : 'false',
+      warn : 'Read the terms before pressing OK!!!'
+    }"
+  >
+    <header class="tabs w-full py-8 bg-cyan-50 flex justify-around"></header>
+
+    <div class="flex justify-center items-center">
+      <form
+        x-data="validate"
+        method="post"
+        action=""
+        class="flex flex-col gap-6 w-128 h-2/4 m-20 py-8 bg-slate-100 rounded-xl justify-center items-center"
+        id="app"
+      >
+        <h1
+          class="font-mono font-extrabold font-3xl"
+          :class="open ? '' : 'text-orange-600'"
+        >
+          Registration form
+        </h1>
+
+        <div class="flex flex-col justify-center items-center" x-transition>
+          <label for="name" class="font-extrabold font-mono" :class="nameVal()"
+            >Your name</label
+          >
+          <input
+            type="text"
+            name="name"
+            class="bg-white w-64 h-10 rounded-3xl px-5"
+            placeholder="enter your name..."
+            x-model="form.name"
+          />
+        </div>
+
+        <div class="flex flex-col justify-center items-center" x-transition>
+          <label
+            for="email"
+            class="font-extrabold font-mono"
+            :class="emailVal()"
+            >Email</label
+          >
+          <input
+            type="text"
+            name="email"
+            x-model="form.email"
+            class="bg-white w-64 h-10 rounded-3xl px-5"
+            placeholder="enter your email..."
+            @change="check()"
+          />
+          <span x-html="emailWarn()"></span>
+        </div>
+
+        <div class="flex flex-col justify-center items-center" x-transition>
+          <label
+            for="password"
+            class="font-extrabold font-mono"
+            :class="passwordCheckStyle()"
+            >Password</label
+          >
+          <input
+            type="password"
+            name="password"
+            class="bg-white w-64 h-10 rounded-3xl px-5"
+            placeholder="enter your password..."
+            x-model="form.password"
+            @change="check()"
+          />
+          <span x-html="passwordCheckWarn()"></span>
+        </div>
+
+        <div class="flex gap-3 m-10" x-transition>
+          <label class="m-4" x-transition>
+            <input type="checkbox" name="Agreee" @change="open = ! open" />
+            I accept the terms
+          </label>
+          <button
+            type="submit"
+            x-transition
+            :class="open ? 'bg-yellow-300' : 'bg-orange-600'"
+            class="py-3 px-2 text-white w-20 h-10 rounded-lg font-extrabold"
+          >
+            Submit
+          </button>
+        </div>
+        <span
+          x-html="warn"
+          x-show="open"
+          class="inline-box text-green-600 text-sm font-mono"
+        ></span>
+      </form>
+    </div>
+  </body>
+</html>

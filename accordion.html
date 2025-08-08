@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      crossorigin="anonymous"
+    />
+    <script type="module" src="/src/main.js"></script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Accordion</title>
+  </head>
+  <body>
+    <div class="w-full h-full flex flex-col justify-center items-center">
+      <h1 class="font-mono text-5xl pt-10 font-extrabold text-slate-700">
+        FAQ
+      </h1>
+
+      <div class="accordion w-full flex flex-col border-b-4 border-gray-500">
+        <div
+          class="answer-block flex flex-col justify-center items-center w-full"
+          x-data="{
+            open: null,
+           
+            questions: [
+              {
+                'question': 'Almost all objects in JavaScript ultimately inherit from Object.prototype (see inheritance and the prototype chain).'
+              },
+              {
+                'question': 'An object with a null prototype can behave in unexpected ways, because it doesn\'t inherit any object methods from Object.prototype.'
+              },
+              {
+                'question': 'Unlike normal objects, in which toString() is on the object\'s prototype, the toString() method here is an own property of nullProtoObj. This is because nullProtoObj has no (null) prototype.'
+                
+              }
+            ],
+           
+            toggle(index) {
+              this.open = this.open === index ? null : index;
+            }
+          }"
+        >
+          <template x-for="(item, index) in questions" class="block pt-8">
+            <div class="border-b-3">
+              <button
+                class="w-full bg-none h-fit pb-5"
+                aria-label="accordion"
+                @click="toggle(index)"
+              >
+                <span
+                  x-text="Object.keys(item)[0]"
+                  class="text-6xl font-mono"
+                ></span>
+                <i
+                  :class="open === index ? 'fa-chevron-down' : 'fa-chevron-right'"
+                  class="fa-solid h-7 w-7 text-slate-900 transition-transform duration-300"
+                ></i>
+              </button>
+              <div
+                class="font-mono text-3xl"
+                x-show="open === index"
+                x-transition
+                x-html="item.question"
+              ></div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

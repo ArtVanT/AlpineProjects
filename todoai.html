@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo</title>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    x-data="{
+  newTask: '',
+  tasks: [
+    {text: 'feed the dog', completed: false},
+    {text: 'clean the room', completed: false},
+    {text: 'study japanese', completed: false}
+  ]
+}"
+  >
+    <main class="flex w-full h-screen justify-center items-center bg-gray-100">
+      <div
+        class="flex flex-col justify-center items-center w-full max-w-md bg-slate-800 p-8 rounded-2xl shadow-lg"
+      >
+        <h2
+          class="text-center font-mono text-2xl font-extrabold text-pink-50 pb-8"
+        >
+          Tasks
+        </h2>
+
+        <!-- 100% WHITESPACE-FREE TEMPLATE -->
+        <div class="w-full space-y-3">
+          <template x-for="(task, index) in tasks" :key="index"
+            ><div
+              class="task-item flex items-center justify-between w-full py-2 border-b border-gray-600"
+            >
+              <label class="flex items-center gap-3 flex-1"
+                ><input
+                  type="checkbox"
+                  x-model="task.completed"
+                  class="w-5 h-5 rounded text-orange-500" /><span
+                  x-text="task.text"
+                  class="font-mono text-lg text-pink-50"
+                  :class="{'line-through opacity-50': task.completed}"
+                ></span></label
+              ><button
+                class="bg-red-500 hover:bg-red-600 text-white font-mono rounded-lg px-3 py-1 font-bold transition"
+                @click="tasks = tasks.filter((_, i) => i !== index)"
+              >
+                Remove
+              </button>
+            </div></template
+          >
+        </div>
+
+        <div class="flex w-full mt-4 gap-2">
+          <input
+            type="text"
+            x-model="newTask"
+            @keyup.enter="tasks.push({text: newTask, completed: false}); newTask = ''"
+            placeholder="Add your task here"
+            class="bg-white p-2 h-10 rounded-lg flex-1 focus:outline-none focus:ring-2 focus:ring-orange-500"
+          />
+          <button
+            x-show="newTask.trim() !== ''"
+            class="flex justify-center items-center px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-lg font-extrabold font-mono rounded-lg transition"
+            @click="tasks.push({text: newTask, completed: false}); newTask = ''"
+          >
+            +
+          </button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+'

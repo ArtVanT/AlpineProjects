@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo</title>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body
+    x-data="{
+  newTask: '',
+  tasks: [
+    {text: 'feed the dog', completed: false},
+    {text: 'clean the room', completed: false},
+    {text: 'study japanese', completed: false}
+  ]
+}"
+  >
+    <main class="flex w-full h-screen justify-center items-center">
+      <div
+        class="flex flex-col justify-center items-center w-1/3 bg-slate-400 p-20 rounded-2xl"
+      >
+        <h2
+          class="text-center font-mono text-2xl font-extrabold text-pink-50 pb-8"
+        >
+          Tasks
+        </h2>
+
+        <!-- Fixed template -->
+        <template x-for="(task, index) in tasks" :key="index"
+          ><div class="flex flex-col gap-3">
+            <label
+              ><input type="checkbox" x-model="task.completed" /><span
+                x-text="task.text"
+                class="text-start font-mono text-lg text-pink-50"
+                :class="{'line-through opacity-50': task.completed}"
+              ></span></label
+            ><button
+              class="bg-green-400 text-white font-mono rounded-xl p-1 font-bold"
+              @click="tasks = tasks.filter((_, i) => i !== index)"
+            >
+              remove
+            </button>
+          </div></template
+        >
+
+        <div class="flex mt-8 gap-1.5">
+          <input
+            x-model="newTask"
+            type="text"
+            class="bg-white p-1.5 h-10"
+            placeholder="Add your task here"
+          />
+          <button
+            x-show="newTask.trim() !== ''"
+            class="text-white text-lg font-extrabold font-mono flex justify-center items-center px-4 py-1.5 bg-orange-600"
+            @click="tasks.push({text: newTask, completed: false}); newTask = ''"
+          >
+            +
+          </button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="module" src="/src/main.js"></script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Slideshow</title>
+  </head>
+  <body
+    x-data="{
+        seasons: ['spring', 'summer', 'autumn', 'winter'],
+        currentIndex: 0,
+        seasonImages: {
+          spring: '/src/img/seasons/spring.jpg',
+          summer: '/src/img/seasons/summer.jpg',
+          autumn: '/src/img/seasons/autumn.jpg',
+          winter: '/src/img/seasons/winter.jpg'
+        },
+         get currentSeason(){
+          return this.seasons[this.currentIndex];
+        },
+        nextSeason(){
+          this.currentIndex = (this.currentIndex + 1) % this.seasons.length;
+          this.updateBackground();
+        },
+        prevSeason(){
+          this.currentIndex =(this.currentIndex - 1 + this.seasons.length) % this.seasons.length;
+          this.updateBackground();
+        },
+        updateBackground(){
+          
+          this.$refs.background.style.backgroundImage = `url(${this.seasonImages[this.currentSeason]})`;
+          
+        },
+        init(){
+        
+          setInterval(()=>{
+            
+            if(this.seasons['spring']){
+               this.currentIndex = (this.currentIndex + 1) % this.seasons.length;
+          this.updateBackground();
+            }
+             this.currentIndex =(this.currentIndex - 1 + this.seasons.length) % this.seasons.length;
+          this.updateBackground();
+            ;
+          }, 3000)
+        }
+        
+       
+  
+    }
+  "
+    x-init="updateBackground()"
+  >
+    <div
+      class="slideshow-container flex justify-between w-full"
+      x-ref="background"
+    >
+      <div
+        class="flex flex-col w-10/12 border-white border-5 border-dashed m-5"
+      ></div>
+
+      <div class="flex flex-col gap-4 mr-3 mt-5">
+        <button
+          @click="prevSeason()"
+          class="nav-button"
+          aria-label="Previous season"
+        >
+          <img
+            src="https://www.svgrepo.com/show/332941/chevron-up.svg"
+            class="!w-5 !h-5"
+            alt=""
+          />
+        </button>
+
+        <button
+          @click="nextSeason()"
+          class="nav-button"
+          aria-label="Next season"
+        >
+          <img
+            src="https://www.svgrepo.com/show/509899/down-chevron.svg"
+            class="!w-5 !h-5"
+            alt=""
+          />
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

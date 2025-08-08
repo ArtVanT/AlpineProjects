@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="module" src="/src/main.js"></script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Counter</title>
+  </head>
+  <body x-data="{count : 0}" class="bg-teal-500">
+    <div class="flex justify-center items-center flex-col gap-4 h-screen">
+      <div class="w-48 h-32 flex justify-center items-center bg-slate-800">
+        <p class="font-mono text-yellow-200">
+          Count: <span x-text="count">1</span>
+        </p>
+      </div>
+
+      <div class="flex gap-4">
+        <button
+          class="py-5 px-5 font-mono text-4xl bg-orange-500 text-white border-none hover:bg-orange-800 hover:text-gray-100 rounded-lg w-48"
+          @click="count++"
+        >
+          +
+        </button>
+        <button
+          class="py-5 px-5 font-mono text-4xl bg-green-500 text-white border-none hover:bg-orange-800 hover:text-gray-100 rounded-lg w-48"
+          @click="count--"
+        >
+          -
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
